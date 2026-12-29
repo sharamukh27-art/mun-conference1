@@ -1,0 +1,8 @@
+[build]
+  command = "yarn run build"
+  publish = ".next"
+
+[build.environment]
+  # The database name is not a secret, and appears in the README and .env.example.
+  # MONGO_URL and ADMIN_PASSWORD are still checked.
+  SECRETS_SCAN_OMIT_KEYS = "DB_NAME"
