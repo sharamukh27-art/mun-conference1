@@ -18,6 +18,19 @@ module.exports = {
       },
       extend: {
         colors: {
+          ivory: '#F5F0E8',
+          antique: '#FAF8F2',
+          espresso: '#382A23',
+          brown: '#4A352B',
+          beige: '#E6DACA',
+          taupe: '#B5A596',
+          olive: '#777B5B',
+          terracotta: '#B66E52',
+          charcoal: '#292725',
+          // Darker partners of taupe, terracotta and olive that stay readable as text.
+          umber: '#6B584B',
+          rust: '#96492F',
+          moss: '#575B3D',
           border: 'hsl(var(--border))',
           input: 'hsl(var(--input))',
           ring: 'hsl(var(--ring))',
@@ -68,6 +81,11 @@ module.exports = {
             border: 'hsl(var(--sidebar-border))',
             ring: 'hsl(var(--sidebar-ring))'
           }
+        },
+        fontFamily: {
+          sans: ['var(--font-sans)', 'sans-serif'],
+          display: ['var(--font-display)', 'serif'],
+          mono: ['var(--font-mono)', 'monospace'],
         },
         borderRadius: {
           lg: 'var(--radius)',

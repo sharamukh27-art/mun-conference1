@@ -1,18 +1,16 @@
-'use client';
+'use client'
 
-// Client-only context wrapper. QueryClient is created once at module load.
-
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      staleTime: 60_000,
-      refetchOnWindowFocus: false,
-    },
-  },
-});
+import { useState } from 'react'
+import { MotionConfig } from 'framer-motion'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 
 export function Providers({ children }) {
-  return <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>;
+  const [client] = useState(
+    () => new QueryClient({ defaultOptions: { queries: { staleTime: 15_000, retry: 1, refetchOnWindowFocus: true } } })
+  )
+  return (
+    <QueryClientProvider client={client}>
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+    </QueryClientProvider>
+  )
 }
